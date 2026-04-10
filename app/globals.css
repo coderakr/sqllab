@@ -1,26 +1,140 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fb;
+  --foreground: #111827;
+  --card: rgba(255, 255, 255, 0.9);
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #2563eb;
+  --primary-foreground: #eff6ff;
+  --secondary: #eef2ff;
+  --secondary-foreground: #1e293b;
+  --muted: #eef2f7;
+  --muted-foreground: #5b6477;
+  --accent: #e0ebff;
+  --accent-foreground: #163770;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: rgba(148, 163, 184, 0.28);
+  --input: rgba(148, 163, 184, 0.34);
+  --ring: rgba(37, 99, 235, 0.35);
+  --font-sans-stack:
+    "Satoshi", "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono-stack:
+    "IBM Plex Mono", "SFMono-Regular", "Cascadia Code", monospace;
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #090b11;
+  --foreground: #f5f7fb;
+  --card: rgba(16, 20, 30, 0.88);
+  --card-foreground: #f5f7fb;
+  --popover: #111827;
+  --popover-foreground: #f5f7fb;
+  --primary: #7dd3fc;
+  --primary-foreground: #06253d;
+  --secondary: rgba(30, 41, 59, 0.8);
+  --secondary-foreground: #e2e8f0;
+  --muted: rgba(20, 27, 40, 0.92);
+  --muted-foreground: #9aa6bd;
+  --accent: rgba(26, 38, 61, 0.92);
+  --accent-foreground: #dbeafe;
+  --destructive: #f87171;
+  --destructive-foreground: #2f1012;
+  --border: rgba(148, 163, 184, 0.18);
+  --input: rgba(148, 163, 184, 0.2);
+  --ring: rgba(125, 211, 252, 0.32);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans-stack);
+  --font-mono: var(--font-mono-stack);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans-stack);
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.14), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 88%);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at top, rgba(14, 165, 233, 0.14), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.16), transparent 22%),
+    linear-gradient(180deg, rgba(15, 23, 42, 0.18), transparent);
+}
+
+.dark body::before {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.2);
+}
+
+button,
+select,
+textarea {
+  font: inherit;
 }
